@@ -66,7 +66,7 @@ Every outcome can carry *You should know* (the bar and labels are in `<this skil
 Applying a fix, picked on the page or confirmed in chat, goes test-first:
 
 1. **Write the regression test** the fix named and run it. Watch it fail for the reason the root cause predicts; a test that passes before the fix doesn't cover this bug.
-2. **Apply the fix.**
+2. **Apply the fix.** No comment about the bug: the regression test guards it. A comment only if the fixed line looks wrong without one (`<this skill's directory>/../../shared/comments.md`).
 3. **Run the test again and watch it pass**, then the project's checks (tests, typecheck, lint — whatever the repo uses).
 4. **Report** what changed, the test that now guards it, and the checks that ran — with a `**⚠ You should know**` block first if the fix changed behavior callers rely on or left damaged data to repair.
 

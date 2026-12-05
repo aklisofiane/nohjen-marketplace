@@ -49,7 +49,7 @@ When proof can't be produced (no browser tool, the app won't start, no test cove
 
 A finding is **blocking** when a user would notice it or a check breaks: a wrong behavior, a broken layout, clipped or overlapping text, a *Changes* item missing (or partial in a way a user would see), an in-scope check failing because of the change (a test, an analyze or type error), or an edit outside the scope that breaks or contradicts the spec.
 
-Everything else is **non-blocking**: pixel gaps against a `mockup` (an editor 4–9pt taller than drawn), lint warnings and infos, naming, style. A `mockup` sets the arrangement, wording and states, not exact pixels. Report non-blocking findings under *Noted*; they never fail a verdict.
+Everything else is **non-blocking**: pixel gaps against a `mockup` (an editor 4–9pt taller than drawn), lint warnings and infos, naming, style, and comments the change adds that restate the code, record its history, or copy a decision about a whole area (a comment belongs only where an editor of that line would get it wrong without it). A `mockup` sets the arrangement, wording and states, not exact pixels. Report non-blocking findings under *Noted*; they never fail a verdict.
 
 ## You should know
 

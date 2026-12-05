@@ -105,9 +105,10 @@ feature-flow/
 │   ├── feature-implement/      SKILL.md + references/report-page.md
 │   ├── doc-generator/
 │   └── bug-investigate/        SKILL.md + references/fix-page.md
-└── shared/                     the page kit every skill uses
+└── shared/                     the page kit every skill uses, and the comment rule
     ├── answerable-page.md      build, markup, "You should know", reading a response
     ├── build-page.sh           content + runtime → one self-contained page
     ├── page-runtime.html       layout, theme, picks, notes, Respond
-    └── explainers.md           SVG pictures on pages
+    ├── explainers.md           SVG pictures on pages
+    └── comments.md             when code gets a comment (only a why tied to one line)
 ```

@@ -24,7 +24,7 @@ For every fact the change makes worth knowing, pick one:
 | Is a rule a machine can check (import boundaries, "every API route checks auth", "model calls go through the metered client", required env vars, a data invariant) | **Propose a check**: a test, lint rule, type, DB constraint or startup env schema — the file it goes in and a short sketch. Write it only on the user's yes, in the project's test style. |
 | Is a human procedure (setup, deploy, rotate a secret, run a migration, an external system's quirks or limits) or a judgement no check can hold (why a non-obvious constraint exists, what not to try and why) | **Write it**, tersely — step 3. |
 
-A "why" that belongs to one place in the code is a comment there, not a doc. A rule every agent session needs and no check can enforce is one line in `CLAUDE.md` / `AGENTS.md` — rarely, and replacing a line rather than adding one when possible.
+A "why" that guards one line (deliberate odd-looking code, a workaround, a constant's source) is a comment on that line, not a doc; see `<this skill's directory>/../../shared/comments.md`. A rule every agent session needs and no check can enforce is one line in `CLAUDE.md` / `AGENTS.md` — rarely, and replacing a line rather than adding one when possible.
 
 Most changes end here with "no doc needed", maybe a proposed check. That is a correct result; say it in one line.
 

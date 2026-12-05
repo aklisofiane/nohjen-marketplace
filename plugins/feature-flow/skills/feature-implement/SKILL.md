@@ -60,7 +60,7 @@ This session coordinates: it spawns agents, routes findings and reads verdicts; 
 
 **One loop per phase:**
 
-1. **Implementers** — `general-purpose` agents. Each prompt gives the exact spec path(s) (agents read the spec themselves; don't paraphrase it), the scope they own by name and *Changes* items, what they must not touch (*Out of scope*, other phases, other units' files), and to report back the files they changed. Disjoint units run in parallel, sent in one message. **Parallel agents never edit overlapping files** — if you can't guarantee that, go sequential.
+1. **Implementers** — `general-purpose` agents. Each prompt gives the exact spec path(s) (agents read the spec themselves; don't paraphrase it), the scope they own by name and *Changes* items, what they must not touch (*Out of scope*, other phases, other units' files), the comment rule from `<this skill's directory>/../../shared/comments.md` pasted in, and to report back the files they changed. Disjoint units run in parallel, sent in one message. **Parallel agents never edit overlapping files** — if you can't guarantee that, go sequential.
 2. **Verifier** — a `feature-flow:spec-verifier` agent (prompt below), never given the implementer's report.
 3. **Fail** — forward the verdict's *Findings* (the blocking ones) word for word to the same implementer with `SendMessage`, then ask the same verifier to check again. Up to 2 fix rounds; after that the run stops and the report shows the failing phase.
 4. **Pass** — next phase, with anything learned (a convention, a moved file) folded into its implementers' prompts.
@@ -69,7 +69,7 @@ Keep a map of which implementer changed which files (their reports, and `git sta
 
 ## Current session
 
-You do the work here, one task per phase in the task list (or per work unit if P=1 but non-trivial). After each phase, run the gate yourself; the independent read comes from the whole-diff verifier. The user sees every edit, but a long spec can exhaust the context window: if the spec turns out larger than estimated, say so and offer to hand the remaining phases to a team.
+You do the work here, one task per phase in the task list (or per work unit if P=1 but non-trivial), following `<this skill's directory>/../../shared/comments.md` for comments. After each phase, run the gate yourself; the independent read comes from the whole-diff verifier. The user sees every edit, but a long spec can exhaust the context window: if the spec turns out larger than estimated, say so and offer to hand the remaining phases to a team.
 
 ## The verifier
 
