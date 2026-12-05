@@ -69,7 +69,7 @@ Read `references/ui-mockups.md` the first time a mockup comes up. Flows, before/
 
 ## Saving to `.specs/`
 
-`.specs/` at the repo root holds in-flight specs; `docs/` is the durable record `doc-generator` writes from shipped code. Once a spec is implemented and documented, its file can go.
+`.specs/` at the repo root holds in-flight specs; once shipped, code, tests and git are the record, and `doc-generator` offers to remove the spec.
 
 - **Standalone:** `.specs/_<slug>.draft.md` → `.specs/<slug>.md`, with `.specs/<slug>.spec.html` beside it. Kebab-case, no date prefix.
 - **Umbrella sub-feature:** the same files in `.specs/<umbrella>/`. Never modify `SPEC_PLAN.md` (`doc-generator` flips its checkboxes) and don't build a page for it.

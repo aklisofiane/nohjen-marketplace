@@ -22,7 +22,7 @@ Takes a feature from an open question to shipped, documented code. You answer th
 
 ```
 feature-brainstorm → feature-spec → feature-implement → doc-generator
-   options page       spec page      phases gated,        docs/ updated,
+   options page       spec page      phases gated,        runbooks or a test,
                                      spec-verifier on     spec closed
                                      the whole diff,
                                      report page
@@ -34,7 +34,7 @@ feature-brainstorm → feature-spec → feature-implement → doc-generator
 | `feature-spec` | Writes the chosen direction into `.specs/<slug>.md`, reviewed on a page |
 | `feature-spec-audit` | Read-only check of an umbrella's sub-specs for contradictions and gaps |
 | `feature-implement` | Builds a spec in this session or with a team of agents, and ends with a report page |
-| `doc-generator` | Writes or updates `docs/` from the latest commit or named files |
+| `doc-generator` | After a change ships: a proposed test, a runbook update, or nothing; closes the spec |
 | `bug-investigate` | Finds a bug's root cause read-only and offers 1-3 fixes before changing anything |
 | `spec-verifier` (agent) | Gives a pass/fail verdict with proof that code matches a spec, and never edits |
 

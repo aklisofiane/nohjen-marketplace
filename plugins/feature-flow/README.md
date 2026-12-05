@@ -28,7 +28,7 @@ Decisions happen on **answerable pages**: HTML pages that open beside the chat. 
             report page (what shipped, with proof)
                    │
                    ▼
-             doc-generator ──► docs/, closes the spec in .specs/
+             doc-generator ──► runbooks or a proposed test, closes the spec
 ```
 
 Every stage ends by suggesting the next one, preselected on its page. You can also start at any stage: `feature-spec` on a decision you already made, `feature-implement` on a spec you wrote by hand, `doc-generator` on any commit.
@@ -43,7 +43,7 @@ Skills trigger from what you say. You can also call one directly, e.g. `/feature
 | **feature-spec** | The direction is chosen and you want it written down before coding. *"Spec this out."* | A markdown spec (goal, approach, changes, open questions, out of scope), with UI mockups and phases when needed. You review it on a page where every unclear point is a question. Then you save it, revise it, or go straight to implementing. |
 | **feature-spec-audit** | You have an umbrella with several sub-specs. *"Do my specs contradict each other?"* | A read-only report in chat: contradictions, gaps, plan drift and open questions, with file paths and quotes. Saved to `_audit.md` only if you ask. |
 | **feature-implement** | A spec should become code. *"Implement `.specs/archive-runs.md`."* | It plans the phases and lets you pick: run in this session, or a team of agents that this session coordinates. In team mode the `spec-verifier` gates every phase (in session mode, this session runs the checks); either way the `spec-verifier` then checks the whole diff and `/code-review` runs. It ends with a report page: each phase, its proof and screenshots, what to check by hand. |
-| **doc-generator** | Code shipped and the docs should match. *"Document what I just changed."* | Short markdown in `docs/` (architecture, API, data model, frontend…) that follows your project's conventions and keeps `docs/INDEX.md` in sync. It then offers to tick the umbrella checkbox or remove the finished spec. |
+| **doc-generator** | Code shipped. *"Document what I just changed."* | Usually no new doc: it proposes a test, lint or type for any rule a machine can check, and writes only operator runbooks (setup, deploy, external-system quirks) or terse judgement no check can hold, editing an existing runbook first. It won't write docs that restate code, types or design history, and on *"prune the docs"* it offers to delete those. It then offers to tick the umbrella checkbox or remove the finished spec. |
 | **bug-investigate** | You want a bug's cause found before anything changes. *"Find the root cause, don't fix it yet."* | It traces the bug read-only (reading code, running the failing test, git history, a bisect in a temporary worktree). It names the cause with a confidence (*confirmed*, *likely* or *not found*) and offers 1-3 fixes. Once you pick one, it writes a regression test that fails first, then applies the fix. |
 
 ### Agent
@@ -81,8 +81,8 @@ Skills trigger from what you say. You can also call one directly, e.g. `/feature
 ```
 
 - **A leading `_` means "not a spec"**: drafts, notes, audit reports, proof. The other skills skip these files.
-- **`SPEC_PLAN.md` checkboxes** are flipped only by `doc-generator`, once a sub-feature is documented.
-- **Specs are temporary.** `docs/` is the durable record. When a spec has shipped and been documented, `doc-generator` offers to delete it (only after you confirm).
+- **`SPEC_PLAN.md` checkboxes** are flipped only by `doc-generator`, once a sub-feature has shipped.
+- **Specs are temporary.** Code, tests and git are the durable record; `docs/` keeps only runbooks and judgement. When a spec has shipped, `doc-generator` offers to delete it (only after you confirm).
 - Interrupted implementation leaves the spec unchanged. The next `feature-implement` run sees which phases are already in the code and continues from there.
 
 ## Tips

@@ -32,7 +32,7 @@ When a cross-cutting fact clears the *You should know* bar (`../../../shared/ans
 
 Ask the user which sub-feature to brainstorm first (`AskUserQuestion` if available), then run the normal options flow on **that sub-feature only**. Each sub-feature's spec lands at `.specs/<feature>/<sub-feature>.md`.
 
-A checkbox flips to `[x]` only when `doc-generator` confirms documentation has captured that sub-feature. This skill writes the plan and the unchecked items; it never flips them.
+A checkbox flips to `[x]` only when `doc-generator` confirms that sub-feature has shipped. This skill writes the plan and the unchecked items; it never flips them.
 
 ## Don't decompose when
 
